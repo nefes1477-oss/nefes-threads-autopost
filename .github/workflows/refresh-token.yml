@@ -1,0 +1,19 @@
+name: Refresh Threads token
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday; token lives 60 days, refresh resets it
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python scripts/refresh_token.py
+      - name: Save new token to repo secret
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          NEW_TOKEN: ${{ steps.r.outputs.token }}
+        run: gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW_TOKEN"
