@@ -45,21 +45,40 @@ def image_url(rel):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/" + urllib.parse.quote(rel)
 
 
-def publish(post, token):
-    params = {"access_token": token, "text": post["text"]}
-    if post.get("image"):
-        params.update(media_type="IMAGE", image_url=image_url(post["image"]))
-    else:
-        params["media_type"] = "TEXT"
-    cid = call("POST", "me/threads", params)["id"]
-    # Wait until the container is processed (Meta recommends ~30 s).
+def wait_ready(cid, token):
+    # Meta recommends waiting ~30 s before publishing a container.
     for _ in range(12):
         time.sleep(10)
         st = call("GET", cid, {"fields": "status,error_message", "access_token": token})
         if st.get("status") == "FINISHED":
-            break
+            return
         if st.get("status") in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Container {cid} failed: {st}")
+
+
+def images_of(post):
+    imgs = post.get("images") or ([post["image"]] if post.get("image") else [])
+    return imgs[:20]
+
+
+def publish(post, token):
+    imgs = images_of(post)
+    if len(imgs) >= 2:  # carousel: 2-20 photos, counts as one post
+        children = []
+        for rel in imgs:
+            c = call("POST", "me/threads", {"access_token": token, "media_type": "IMAGE",
+                                            "is_carousel_item": "true", "image_url": image_url(rel)})["id"]
+            wait_ready(c, token)
+            children.append(c)
+        params = {"access_token": token, "media_type": "CAROUSEL",
+                  "children": ",".join(children), "text": post["text"]}
+    elif imgs:
+        params = {"access_token": token, "media_type": "IMAGE",
+                  "image_url": image_url(imgs[0]), "text": post["text"]}
+    else:
+        params = {"access_token": token, "media_type": "TEXT", "text": post["text"]}
+    cid = call("POST", "me/threads", params)["id"]
+    wait_ready(cid, token)
     res = call("POST", "me/threads_publish", {"creation_id": cid, "access_token": token})
     return res["id"]
 

@@ -9,7 +9,8 @@ for n, p in enumerate(q, 1):
     d = dt.datetime.fromisoformat(p["publish_at"])
     if d.date() != day:
         day = d.date(); out.append(f"\n## {DAYS[d.weekday()]} {d.day}.{d.month:02d}\n")
-    img = f" · фото: `{p['image'].split('/')[-1]}`" if p.get("image") else ""
+    imgs = p.get("images") or ([p["image"]] if p.get("image") else [])
+    img = (" · фото: " + ", ".join(f"`{i.split('/')[-1]}`" for i in imgs)) if imgs else ""
     out.append(f"\n**{n}. {d:%H:%M} · {TITLES[p['rubric']]}**{img} ({len(p['text'])} симв.)\n\n")
     out.append("\n".join("> " + l if l else ">" for l in p["text"].split("\n")) + "\n")
 open(sys.argv[2], "w", encoding="utf-8").write("".join(out))
