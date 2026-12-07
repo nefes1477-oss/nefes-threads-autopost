@@ -11,7 +11,8 @@ jobs:
       - id: r
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-        run: python scripts/refresh_token.py
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+        run: python3 scripts/refresh_token.py
       - name: Save new token to repo secret
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}

@@ -1,0 +1,17 @@
+name: Check Threads connection
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Who am I on Threads
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          q = urllib.parse.urlencode({"fields": "id,username", "access_token": os.environ["THREADS_TOKEN"]})
+          with urllib.request.urlopen("https://graph.threads.com/v1.0/me?" + q, timeout=60) as r:
+              d = json.load(r)
+          print("Connected as @" + d.get("username", "?"))
+          PY
