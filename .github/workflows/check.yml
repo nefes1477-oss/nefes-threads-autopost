@@ -7,11 +7,21 @@ jobs:
       - name: Who am I on Threads
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          GH_PAT: ${{ secrets.GH_PAT }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.parse, urllib.request
-          q = urllib.parse.urlencode({"fields": "id,username", "access_token": os.environ["THREADS_TOKEN"]})
-          with urllib.request.urlopen("https://graph.threads.com/v1.0/me?" + q, timeout=60) as r:
-              d = json.load(r)
-          print("Connected as @" + d.get("username", "?"))
+          import json, os, sys, urllib.error, urllib.parse, urllib.request
+          for n in ("THREADS_TOKEN", "THREADS_APP_SECRET", "GH_PAT"):
+              print(n, "is set" if os.environ.get(n) else "is MISSING")
+          tok = os.environ.get("THREADS_TOKEN")
+          if not tok:
+              sys.exit(1)
+          q = urllib.parse.urlencode({"fields": "id,username", "access_token": tok})
+          try:
+              with urllib.request.urlopen("https://graph.threads.com/v1.0/me?" + q, timeout=60) as r:
+                  print("Connected as @" + json.load(r).get("username", "?"))
+          except urllib.error.HTTPError as e:
+              print("Threads API error", e.code, e.read().decode(errors="replace"))
+              sys.exit(1)
           PY
