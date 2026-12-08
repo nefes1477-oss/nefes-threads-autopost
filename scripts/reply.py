@@ -9,6 +9,12 @@ from publish import call, wait_ready
 token, reply_to, text = os.environ["THREADS_TOKEN"], os.environ["REPLY_TO"], os.environ["TEXT"].strip()
 if not text or len(text) > 500:
     sys.exit("TEXT must be 1-500 chars")
+# Do not double-answer: if we (Egor or the agent) already replied to this comment, stop.
+existing = call("GET", f"{reply_to}/replies", {"access_token": token,
+                "fields": "id,is_reply_owned_by_me"}).get("data", [])
+if any(r.get("is_reply_owned_by_me") for r in existing):
+    print("Skipped: this comment already has our reply")
+    sys.exit(0)
 cid = call("POST", "me/threads", {"access_token": token, "media_type": "TEXT",
                                   "text": text, "reply_to_id": reply_to})["id"]
 wait_ready(cid, token)
