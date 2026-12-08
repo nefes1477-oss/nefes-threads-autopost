@@ -1,0 +1,29 @@
+name: Collect reactions
+# Reads metrics and comments of our recent posts. Never publishes anything.
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back"
+        default: "7"
+  push:
+    branches: [claude/project-thread-dy0em7]
+    paths: [scripts/insights.py, .github/workflows/insights.yml]
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Read metrics and comments
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          DAYS: ${{ inputs.days || '7' }}
+          OUT: insights.json
+        run: python scripts/insights.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: insights
+          path: insights.json
+          retention-days: 14
