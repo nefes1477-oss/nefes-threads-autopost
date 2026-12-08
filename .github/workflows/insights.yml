@@ -6,9 +6,6 @@ on:
       days:
         description: "How many days back"
         default: "7"
-  push:
-    branches: [claude/project-thread-dy0em7]
-    paths: [scripts/insights.py, .github/workflows/insights.yml]
 jobs:
   collect:
     runs-on: ubuntu-latest
