@@ -1,0 +1,23 @@
+name: Reply to a comment
+# Publishes one reply that Egor approved. Started by Claude on request only.
+on:
+  workflow_dispatch:
+    inputs:
+      reply_to:
+        description: "Comment id"
+        required: true
+      text:
+        description: "Reply text"
+        required: true
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          REPLY_TO: ${{ inputs.reply_to }}
+          TEXT: ${{ inputs.text }}
+        run: python scripts/reply.py
