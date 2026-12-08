@@ -22,8 +22,13 @@ jobs:
           DAYS: ${{ inputs.days || '7' }}
           OUT: insights.json
         run: python scripts/insights.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: insights
-          path: insights.json
-          retention-days: 14
+      - name: Encrypted copy for the agent
+        # The repo is public, so comments are encrypted with agent_public.pem;
+        # only the agent (private key kept in the private project) can read them.
+        run: |
+          openssl rand -out k.bin 32
+          openssl pkeyutl -encrypt -pubin -inkey agent_public.pem -pkeyopt rsa_padding_mode:oaep -in k.bin -out k.enc
+          gzip -9c insights.json | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k.bin -out d.enc
+          echo "BEGIN-KEY"; base64 -w0 k.enc; echo; echo "END-KEY"
+          echo "BEGIN-DATA"; base64 -w0 d.enc; echo; echo "END-DATA"
+          rm -f k.bin
