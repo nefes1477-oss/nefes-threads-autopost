@@ -1,0 +1,35 @@
+name: Follow-up comments
+# Adds the site/Instagram/prices comment under our own post 1-2 h after it was published.
+# Only posts with a "followup" text in queue.json get one. Automatic schedule is OFF
+# until Egor approves the texts; then uncomment the schedule block.
+on:
+  # schedule:
+  #   - cron: "*/20 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (do not post)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: threads-followup
+jobs:
+  followup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Post due follow-ups
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python scripts/followup.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "threads-bot"
+          git config user.email "threads-bot@users.noreply.github.com"
+          git add followups.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Log follow-up comments" && git pull --rebase -q && git push)
