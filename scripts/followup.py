@@ -12,6 +12,13 @@ from publish import call, wait_ready, load, QUEUE, DONE, TZ, ROOT
 STATE = os.path.join(ROOT, "followups.json")
 DRY = os.environ.get("DRY_RUN") == "1"
 MAX_PER_RUN = 2
+VIRAL_VIEWS = int(os.environ.get("VIRAL_VIEWS", "2000"))  # talk/pain/useful post this popular gets a comment too
+VIRAL_MAX_AGE_H = 72
+VIRAL_TEXTS = [
+    "Пользуясь случаем, хотели бы показать наши работы: сайт nefesnoir.netlify.app, инстаграм instagram.com/nefes_noir\nЦены от 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15🤍",
+    "Раз уж вы тут, покажем, чем мы занимаемся: nefesnoir.netlify.app и instagram.com/nefes_noir\nЦены от 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15)",
+    "Пользуясь случаем: мы делаем духи руками, посмотреть можно тут: nefesnoir.netlify.app и instagram.com/nefes_noir\nОт 120 до 490 zł, по промокоду NOIR15 до конца декабря минус 15%😉",
+]
 
 
 def delay_minutes(post_id):
@@ -31,11 +38,28 @@ def main():
         at = datetime.fromisoformat(info["published_at"]) + timedelta(minutes=delay_minutes(p["id"]))
         if at <= now:
             due.append((at, p, text))
+    token = os.environ.get("THREADS_TOKEN", "")
+    # Popular non-promo posts: look at views, comment once if over the threshold
+    for p in queue:
+        info = done.get(p["id"])
+        if (p.get("followup") or "").strip() or p.get("rubric") == "promo" or not info or p["id"] in state:
+            continue
+        age = now - datetime.fromisoformat(info["published_at"])
+        if age > timedelta(hours=VIRAL_MAX_AGE_H) or age < timedelta(hours=2) or not token:
+            continue
+        try:
+            for m in call("GET", f"{info['media_id']}/insights", {"metric": "views", "access_token": token}).get("data", []):
+                views = (m.get("total_value") or {}).get("value", (m.get("values") or [{}])[0].get("value")) or 0
+                if m["name"] == "views" and views >= VIRAL_VIEWS:
+                    text = VIRAL_TEXTS[int(hashlib.sha1(p["id"].encode()).hexdigest(), 16) % len(VIRAL_TEXTS)]
+                    print(f"{p['id']}: {views} views, over {VIRAL_VIEWS}")
+                    due.append((now, p, text))
+        except Exception as e:
+            print(f"WARN views {p['id']}: {e}", file=sys.stderr)
     due.sort(key=lambda x: x[0])
     if not due:
         print("No follow-ups due.")
         return 0
-    token = os.environ.get("THREADS_TOKEN", "")
     errors = 0
     for at, p, text in due[:MAX_PER_RUN]:
         if len(text) > 500:
