@@ -1,10 +1,13 @@
 name: Follow-up comments
 # Adds the site/Instagram/prices comment under our own post 1-2 h after it was published.
-# Only posts with a "followup" text in queue.json get one. Automatic schedule is OFF
-# until Egor approves the texts; then uncomment the schedule block.
+# Promo posts with a "followup" text in queue.json get one; talk/pain/useful posts only
+# if they pass 2000 views. Runs hourly on GitHub (no Claude credit); approved by Egor 2026-12-09.
 on:
-  # schedule:
-  #   - cron: "*/20 * * * *"
+  schedule:
+    - cron: "7 * * * *"
+  workflow_run:
+    workflows: ["Publish to Threads"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -24,7 +27,7 @@ jobs:
       - name: Post due follow-ups
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '0' }}
         run: python scripts/followup.py
       - name: Save state
         if: always()
