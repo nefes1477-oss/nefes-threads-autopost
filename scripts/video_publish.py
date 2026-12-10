@@ -22,7 +22,15 @@ QUEUE = os.path.join(ROOT, "video", "queue.json")
 DONE = os.path.join(ROOT, "video", "published.json")
 TZ = ZoneInfo(os.environ.get("TZ_NAME", "Europe/Warsaw"))
 DRY = os.environ.get("DRY_RUN") == "1"
-IG_API = "https://graph.instagram.com/v23.0"
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841478285619464")  # nefes_noir
+
+
+def ig_base():
+    """Facebook-login tokens (EAA...) use graph.facebook.com and the IG user id;
+    Instagram-login tokens (IG...) use graph.instagram.com and "me"."""
+    if os.environ.get("IG_TOKEN", "").startswith("EAA"):
+        return "https://graph.facebook.com/v23.0", IG_USER_ID
+    return "https://graph.instagram.com/v23.0", "me"
 MAX_PER_RUN = 1
 
 
@@ -48,6 +56,7 @@ def load(path, default):
 # ---------- Instagram Trial Reel ----------
 def ig_trial_reel(item):
     token = os.environ["IG_TOKEN"]
+    api, uid = ig_base()
     params = {
         "media_type": "REELS",
         "video_url": item["video_url"],
@@ -55,17 +64,17 @@ def ig_trial_reel(item):
         "trial_params": json.dumps({"graduation_strategy": item.get("graduation", "MANUAL")}),
         "access_token": token,
     }
-    cid = http("POST", f"{IG_API}/me/media", data=urllib.parse.urlencode(params).encode())[0]["id"]
+    cid = http("POST", f"{api}/{uid}/media", data=urllib.parse.urlencode(params).encode())[0]["id"]
     for _ in range(60):  # video processing can take a few minutes
         time.sleep(10)
-        st = http("GET", f"{IG_API}/{cid}", {"fields": "status_code,status", "access_token": token})[0]
+        st = http("GET", f"{api}/{cid}", {"fields": "status_code,status", "access_token": token})[0]
         if st.get("status_code") == "FINISHED":
             break
         if st.get("status_code") in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram container failed: {st}")
     else:
         raise RuntimeError("Instagram container not ready after 10 min")
-    res = http("POST", f"{IG_API}/me/media_publish",
+    res = http("POST", f"{api}/{uid}/media_publish",
                data=urllib.parse.urlencode({"creation_id": cid, "access_token": token}).encode())[0]
     return res["id"]
 
@@ -117,7 +126,16 @@ def ready(item):
             and item.get("caption") and item["caption"] != "CAPTION_NEEDED")
 
 
+def check():
+    api, uid = ig_base()
+    r = http("GET", f"{api}/{uid}", {"fields": "username,account_type,media_count", "access_token": os.environ["IG_TOKEN"]})[0]
+    print("Instagram connected:", r)
+    return 0
+
+
 def main():
+    if os.environ.get("CHECK") == "1":
+        return check()
     queue = load(QUEUE, [])
     done = load(DONE, {})
     now = datetime.now(TZ)

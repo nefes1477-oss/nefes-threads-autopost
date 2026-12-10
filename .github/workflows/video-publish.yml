@@ -8,6 +8,10 @@ on:
         description: "Dry run (do not publish)"
         type: boolean
         default: true
+      check:
+        description: "Only check the Instagram token (no publishing)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: video-publish
@@ -24,6 +28,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          CHECK: ${{ inputs.check && '1' || '0' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python scripts/video_publish.py
       - name: Save published log
