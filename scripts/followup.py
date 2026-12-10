@@ -35,7 +35,10 @@ def main():
         info = done.get(p["id"])
         if not text or not info or p["id"] in state:
             continue
-        at = datetime.fromisoformat(info["published_at"]) + timedelta(minutes=delay_minutes(p["id"]))
+        pub = datetime.fromisoformat(info["published_at"])
+        if pub.tzinfo is None:  # entries edited by hand may lack a timezone
+            pub = pub.replace(tzinfo=TZ)
+        at = pub + timedelta(minutes=delay_minutes(p["id"]))
         if at <= now:
             due.append((at, p, text))
     token = os.environ.get("THREADS_TOKEN", "")
@@ -44,7 +47,10 @@ def main():
         info = done.get(p["id"])
         if (p.get("followup") or "").strip() or p.get("rubric") == "promo" or not info or p["id"] in state:
             continue
-        age = now - datetime.fromisoformat(info["published_at"])
+        pub = datetime.fromisoformat(info["published_at"])
+        if pub.tzinfo is None:
+            pub = pub.replace(tzinfo=TZ)
+        age = now - pub
         if age > timedelta(hours=VIRAL_MAX_AGE_H) or age < timedelta(hours=2) or not token:
             continue
         try:
@@ -80,6 +86,8 @@ def main():
         except Exception as e:
             errors += 1
             print(f"ERROR {p['id']}: {e}", file=sys.stderr)
+            if "does not exist" in str(e) or "Unsupported" in str(e) or "deleted" in str(e).lower():
+                state[p["id"]] = {"skipped": str(e)[:120], "at": now.isoformat()}
     if not DRY:
         with open(STATE, "w", encoding="utf-8") as f:
             json.dump(state, f, ensure_ascii=False, indent=2)
