@@ -128,7 +128,7 @@ def ready(item):
 
 def check():
     api, uid = ig_base()
-    r = http("GET", f"{api}/{uid}", {"fields": "username,account_type,media_count", "access_token": os.environ["IG_TOKEN"]})[0]
+    r = http("GET", f"{api}/{uid}", {"fields": "username,media_count", "access_token": os.environ["IG_TOKEN"]})[0]
     print("Instagram connected:", r)
     return 0
 
