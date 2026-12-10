@@ -61,6 +61,7 @@ def ig_trial_reel(item):
         "media_type": "REELS",
         "video_url": item["video_url"],
         "caption": item["caption"],
+        **({"location_id": item["location_id"]} if item.get("location_id") else {}),
         "trial_params": json.dumps({"graduation_strategy": item.get("graduation", "MANUAL")}),
         "access_token": token,
     }

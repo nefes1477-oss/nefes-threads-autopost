@@ -1,19 +1,23 @@
 [
   {
-    "id": "reel-03-A",
-    "video_url": "VIDEO_URL_NEEDED",
-    "caption": "CAPTION_NEEDED",
-    "youtube_title": "",
-    "platforms": ["instagram_trial", "youtube"],
-    "publish_at": "2026-12-12T19:00",
-    "hold": true
+    "id": "reel-02-pl",
+    "video_url": "https://raw.githubusercontent.com/nefes1477-oss/nefes-threads-autopost/main/video/files/reel-02-pl.mp4",
+    "caption": "Znasz to uczucie, gdy kupujesz perfumy w ciemno, a po tygodniu stoją na półce? My wolimy, żebyś najpierw mógł je powąchać. Dlatego mamy zestawy próbek i ponad 40 autorskich zapachów, które rozlewamy ręcznie w Białymstoku i wysyłamy po całej Europie. Napisz do nas „SET”, a podpowiemy, od czego zacząć🤍\n\nnefesnoir.netlify.app\n\n#perfumyniszowe #perfumyrzemieślnicze #białystok #polska #nefesnoir",
+    "platforms": [
+      "instagram_trial"
+    ],
+    "publish_at": "2026-12-11T19:00",
+    "hold": false
   },
   {
     "id": "santa-ad",
     "video_url": "VIDEO_URL_NEEDED",
     "caption": "CAPTION_NEEDED",
     "youtube_title": "",
-    "platforms": ["instagram_trial", "youtube"],
+    "platforms": [
+      "instagram_trial",
+      "youtube"
+    ],
     "publish_at": "2026-12-14T19:00",
     "hold": true
   }
