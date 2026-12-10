@@ -1,0 +1,34 @@
+name: YouTube one-time sign-in
+# Egor opens the sign-in link, copies the code from the address bar and runs
+# this workflow with it. The code is single-use; the refresh token goes
+# straight into the YT_REFRESH_TOKEN secret and is never printed.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code from the address bar after sign-in (code=...)"
+        required: true
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exchange code and save refresh token
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          CODE: ${{ inputs.code }}
+        run: |
+          RT=$(python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          code = urllib.parse.unquote(os.environ["CODE"].strip())
+          data = urllib.parse.urlencode({"code": code, "client_id": os.environ["YT_CLIENT_ID"],
+              "client_secret": os.environ["YT_CLIENT_SECRET"], "redirect_uri": "http://127.0.0.1:8080",
+              "grant_type": "authorization_code"}).encode()
+          r = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", data=data))
+          print(r["refresh_token"])
+          PY
+          )
+          echo "::add-mask::$RT"
+          gh secret set YT_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" --body "$RT"
+          echo "Saved YT_REFRESH_TOKEN"
