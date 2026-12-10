@@ -1,0 +1,20 @@
+[
+  {
+    "id": "reel-03-A",
+    "video_url": "VIDEO_URL_NEEDED",
+    "caption": "CAPTION_NEEDED",
+    "youtube_title": "",
+    "platforms": ["instagram_trial", "youtube"],
+    "publish_at": "2026-12-12T19:00",
+    "hold": true
+  },
+  {
+    "id": "santa-ad",
+    "video_url": "VIDEO_URL_NEEDED",
+    "caption": "CAPTION_NEEDED",
+    "youtube_title": "",
+    "platforms": ["instagram_trial", "youtube"],
+    "publish_at": "2026-12-14T19:00",
+    "hold": true
+  }
+]
