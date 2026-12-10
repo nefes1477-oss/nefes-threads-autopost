@@ -1,6 +1,6 @@
 """Render queue.json into a readable Markdown file for review."""
 import json, sys, datetime as dt
-TITLES = {"pain": "Больная тема", "useful": "Польза", "promo": "Самореклама", "talk": "Общение", "spotlight": "Аромат", "meme": "Мем"}
+TITLES = {"pain": "Больная тема", "useful": "Польза", "promo": "Самореклама", "talk": "Общение", "spotlight": "Аромат", "meme": "Мем", "satire": "Сатира"}
 DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 q = json.load(open(sys.argv[1], encoding="utf-8"))
 out = [f"# {sys.argv[3]}\n\nНомер поста нужен, чтобы сказать «поменяй 12» или «убери 20». Время польское.\n"]
