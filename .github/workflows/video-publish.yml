@@ -8,6 +8,10 @@ on:
         description: "Dry run (do not publish)"
         type: boolean
         default: true
+      comment_for:
+        description: "Queue item id: only post its first_comment under the already published Reel"
+        required: false
+        default: ""
       check:
         description: "Only check the Instagram token (no publishing)"
         type: boolean
@@ -28,6 +32,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          COMMENT_FOR: ${{ inputs.comment_for }}
           CHECK: ${{ inputs.check && '1' || '0' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python scripts/video_publish.py
