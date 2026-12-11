@@ -9,6 +9,9 @@ on:
       text:
         description: "Reply text"
         required: true
+      force:
+        description: "Reply even if we already replied (Egor asked)"
+        default: "0"
 jobs:
   reply:
     runs-on: ubuntu-latest
@@ -20,4 +23,5 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           REPLY_TO: ${{ inputs.reply_to }}
           TEXT: ${{ inputs.text }}
+          FORCE: ${{ inputs.force }}
         run: python scripts/reply.py

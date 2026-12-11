@@ -12,7 +12,7 @@ if not text or len(text) > 500:
 # Do not double-answer: if we (Egor or the agent) already replied to this comment, stop.
 existing = call("GET", f"{reply_to}/replies", {"access_token": token,
                 "fields": "id,is_reply_owned_by_me"}).get("data", [])
-if any(r.get("is_reply_owned_by_me") for r in existing):
+if os.environ.get("FORCE") != "1" and any(r.get("is_reply_owned_by_me") for r in existing):
     print("Skipped: this comment already has our reply")
     sys.exit(0)
 cid = call("POST", "me/threads", {"access_token": token, "media_type": "TEXT",
