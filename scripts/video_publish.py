@@ -77,7 +77,15 @@ def ig_trial_reel(item):
         raise RuntimeError("Instagram container not ready after 10 min")
     res = http("POST", f"{api}/{uid}/media_publish",
                data=urllib.parse.urlencode({"creation_id": cid, "access_token": token}).encode())[0]
-    return res["id"]
+    media_id = res["id"]
+    if item.get("first_comment"):
+        try:  # own first comment (CTA keyword, price details); failure must not repeat the post
+            http("POST", f"{api}/{media_id}/comments",
+                 data=urllib.parse.urlencode({"message": item["first_comment"], "access_token": token}).encode())
+            print(f"First comment posted on {media_id}")
+        except Exception as e:
+            print(f"WARN first comment failed for {media_id}: {e}", file=sys.stderr)
+    return media_id
 
 
 # ---------- YouTube Short ----------
@@ -134,9 +142,22 @@ def check():
     return 0
 
 
+def comment_for(item_id):
+    """One-off: post the queue item's first_comment under an already published Reel."""
+    item = next(i for i in load(QUEUE, []) if i["id"] == item_id)
+    media = load(DONE, {})[item_id]["instagram_trial"]["id"]
+    token = os.environ["IG_TOKEN"]; api, _ = ig_base()
+    r = http("POST", f"{api}/{media}/comments",
+             data=urllib.parse.urlencode({"message": item["first_comment"], "access_token": token}).encode())[0]
+    print("Comment posted:", r)
+    return 0
+
+
 def main():
     if os.environ.get("CHECK") == "1":
         return check()
+    if os.environ.get("COMMENT_FOR"):
+        return comment_for(os.environ["COMMENT_FOR"])
     queue = load(QUEUE, [])
     done = load(DONE, {})
     now = datetime.now(TZ)
