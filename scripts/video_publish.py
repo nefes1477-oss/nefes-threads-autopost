@@ -77,7 +77,15 @@ def ig_trial_reel(item):
         raise RuntimeError("Instagram container not ready after 10 min")
     res = http("POST", f"{api}/{uid}/media_publish",
                data=urllib.parse.urlencode({"creation_id": cid, "access_token": token}).encode())[0]
-    return res["id"]
+    media_id = res["id"]
+    if item.get("first_comment"):
+        try:  # own first comment (CTA keyword, price details); failure must not repeat the post
+            http("POST", f"{api}/{media_id}/comments",
+                 data=urllib.parse.urlencode({"message": item["first_comment"], "access_token": token}).encode())
+            print(f"First comment posted on {media_id}")
+        except Exception as e:
+            print(f"WARN first comment failed for {media_id}: {e}", file=sys.stderr)
+    return media_id
 
 
 # ---------- YouTube Short ----------
