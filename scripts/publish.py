@@ -77,6 +77,9 @@ def publish(post, token):
                   "image_url": image_url(imgs[0]), "text": post["text"]}
     else:
         params = {"access_token": token, "media_type": "TEXT", "text": post["text"]}
+        if post.get("poll"):  # 2-4 options, max 25 chars each, text-only posts
+            opts = post["poll"][:4]
+            params["poll_attachment"] = json.dumps({k: v[:25] for k, v in zip(["option_a", "option_b", "option_c", "option_d"], opts)}, ensure_ascii=False)
     cid = call("POST", "me/threads", params)["id"]
     wait_ready(cid, token)
     res = call("POST", "me/threads_publish", {"creation_id": cid, "access_token": token})
