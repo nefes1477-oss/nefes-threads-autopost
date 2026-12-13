@@ -413,17 +413,16 @@
     "id": "2026-12-16-1830",
     "publish_at": "2026-12-16T18:30",
     "rubric": "promo",
-    "text": "Да Каляд засталося менш за дзесяць дзён, а падарунка да гэтага часу няма?)\n\nПарфюм дарыць страшна, бо не ведаеш, што спадабаецца. Таму мы раім дарыць не адзін флакон, а набор, з якім чалавек сам знойдзе свой водар\n\nМы збіраем такія наборы самі ў Беластоку і адпраўляем па ўсёй Еўропе",
+    "variant": "giftcard",
+    "hook": "contrast",
+    "hold": true,
+    "text": "Дарить духи страшно, а дарить нашу подарочную карту нет)\n\nНа карте можно указать любую сумму или конкретный флакон и имя человека. Дальше он сам выберет аромат, а мы поможем его подобрать. Карта действует 3 месяца\n\nЕсть бумажная, в тёмно-зелёном конверте, её мы отправим в пачкомат за 2-3 рабочих дня. А есть PDF на почту, если подарок нужен уже сегодня вечером\n\nЗаказать можно в личке инстаграма @nefes_noir",
     "images": [
-      "photos/00-set-box-red-envelope.jpg",
-      "photos/03-gift-ideas-pl.jpg",
-      "photos/04-your-set-your-rules-pl.jpg",
-      "photos/22-samples-bronze-tray.jpg",
-      "photos/25-samples-jar-dried-flowers.jpg",
-      "photos/17-founders-egor-alena.jpg"
+      "photos/34-gift-card-versions-pl.jpg",
+      "photos/35-gift-card-how-to-pl.jpg",
+      "photos/36-gift-card-details-pl.jpg"
     ],
-    "followup": "Хто хоча даведацца больш: nefesnoir.netlify.app і instagram.com/nefes_noir\nАд 120 да 490 zł, да канца снежня па коду NOIR15 мінус 15%🤍",
-    "variant": "followup"
+    "followup": "Хто хоча даведацца больш: nefesnoir.netlify.app і instagram.com/nefes_noir\nАд 120 да 490 zł, да канца снежня па коду NOIR15 мінус 15%🤍"
   },
   {
     "id": "2026-12-16-2100",
@@ -664,17 +663,14 @@
     "id": "2026-12-21-1830",
     "publish_at": "2026-12-21T18:30",
     "rubric": "promo",
-    "text": "Кто вообще стоит за Nefes Noir?\n\nДвое беларусов, Егор и Алёна. Живём в Белостоке и всё делаем сами: смешиваем, разливаем по флаконам и пакуем посылки. Никакой фабрики и команды маркетологов, только мы и наш стол\n\nПоэтому каждый заказ для нас не цифра в отчёте, а вполне конкретный человек",
+    "variant": "giftcard",
+    "hook": "situation",
+    "hold": true,
+    "text": "Каждый декабрь одна и та же история: хочется подарить человеку духи, а угадать с ароматом почти невозможно. То, что божественно пахнет на тебе, на нём может звучать совсем иначе\n\nПоэтому мы и сделали подарочные карты. Ты даришь не флакон наугад, а возможность выбрать свой аромат, а мы с Алёной поможем его подобрать\n\nЕсли нужен подарок, который точно попадёт, напиши нам в личку @nefes_noir",
     "images": [
-      "photos/17-founders-egor-alena.jpg",
-      "photos/11-process-vials.jpg",
-      "photos/30-process-scale-pipette.jpg",
-      "photos/13-parcels-ready.jpg",
-      "photos/00-set-box-red-envelope.jpg",
-      "photos/09-discovery-set-pl.jpg"
+      "photos/37-founders-kimono.jpg"
     ],
-    "followup": "Кому интересно узнать больше: сайт nefesnoir.netlify.app, инстаграм instagram.com/nefes_noir\nЦены от 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15🤍",
-    "variant": "followup"
+    "followup": "Карту можно оформить на любую сумму или на конкретный флакон, с именем человека, действует 3 месяца. Бумажная в конверте приходит в пачкомат за 2-3 рабочих дня, PDF сразу на почту🤍 Все ароматы: nefesnoir.netlify.app"
   },
   {
     "id": "2026-12-21-2100",
@@ -699,5 +695,37 @@
     ],
     "followup": "Хто хоча даведацца больш або падтрымаць наш праект: nefesnoir.netlify.app і instagram.com/nefes_noir\nАд 120 да 490 zł, да канца снежня па коду NOIR15 мінус 15%🤍",
     "hook": "situation"
+  },
+  {
+    "id": "2026-12-23-1830",
+    "publish_at": "2026-12-23T18:30",
+    "rubric": "promo",
+    "text": "Да Каляд засталося менш за дзесяць дзён, а падарунка да гэтага часу няма?)\n\nПарфюм дарыць страшна, бо не ведаеш, што спадабаецца. Таму мы раім дарыць не адзін флакон, а набор, з якім чалавек сам знойдзе свой водар\n\nМы збіраем такія наборы самі ў Беластоку і адпраўляем па ўсёй Еўропе",
+    "images": [
+      "photos/00-set-box-red-envelope.jpg",
+      "photos/03-gift-ideas-pl.jpg",
+      "photos/04-your-set-your-rules-pl.jpg",
+      "photos/22-samples-bronze-tray.jpg",
+      "photos/25-samples-jar-dried-flowers.jpg",
+      "photos/17-founders-egor-alena.jpg"
+    ],
+    "followup": "Хто хоча даведацца больш: nefesnoir.netlify.app і instagram.com/nefes_noir\nАд 120 да 490 zł, да канца снежня па коду NOIR15 мінус 15%🤍",
+    "variant": "followup"
+  },
+  {
+    "id": "2026-12-24-1830",
+    "publish_at": "2026-12-24T18:30",
+    "rubric": "promo",
+    "text": "Кто вообще стоит за Nefes Noir?\n\nДвое беларусов, Егор и Алёна. Живём в Белостоке и всё делаем сами: смешиваем, разливаем по флаконам и пакуем посылки. Никакой фабрики и команды маркетологов, только мы и наш стол\n\nПоэтому каждый заказ для нас не цифра в отчёте, а вполне конкретный человек",
+    "images": [
+      "photos/17-founders-egor-alena.jpg",
+      "photos/11-process-vials.jpg",
+      "photos/30-process-scale-pipette.jpg",
+      "photos/13-parcels-ready.jpg",
+      "photos/00-set-box-red-envelope.jpg",
+      "photos/09-discovery-set-pl.jpg"
+    ],
+    "followup": "Кому интересно узнать больше: сайт nefesnoir.netlify.app, инстаграм instagram.com/nefes_noir\nЦены от 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15🤍",
+    "variant": "followup"
   }
 ]
