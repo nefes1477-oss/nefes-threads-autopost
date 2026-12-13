@@ -252,22 +252,6 @@
     "text": "Нам тут подкинули идею, которую мы теперь не можем выкинуть из головы)\n\nЧто если вместо одного флакона на 50 мл сделать набор из трёх или пяти ароматов по 10 мл? Один на работу, второй на вечер, третий на выходные. И не надо мучиться, выбирая что-то одно\n\nКак вам такое? Пишите в комментариях, нам правда интересно"
   },
   {
-    "id": "2026-12-13-1830",
-    "publish_at": "2026-12-13T18:30",
-    "rubric": "promo",
-    "text": "Нас всего двое, а замахнулись на всю Европу)\n\nТак что сразу честно: наши духи теперь будут попадаться тут часто. Можно заблокировать, можно читать, но мимо уже вряд ли пройдёшь😅\n\nБелосток город небольшой, а нам очень хочется, чтобы про Nefes Noir узнали и в Варшаве, и в Берлине, и в Вильнюсе",
-    "images": [
-      "photos/17-founders-egor-alena.jpg",
-      "photos/13-parcels-ready.jpg",
-      "photos/00-set-box-red-envelope.jpg",
-      "photos/22-samples-bronze-tray.jpg",
-      "photos/28-hand-samples-bottles.jpg",
-      "photos/04-your-set-your-rules-pl.jpg"
-    ],
-    "followup": "Кому интересно узнать больше или поддержать нас: nefesnoir.netlify.app и instagram.com/nefes_noir\nЦены от 120 до 490 zł, а по промокоду NOIR15 до конца декабря ещё минус 15%)",
-    "hook": "contrast"
-  },
-  {
     "id": "2026-12-13-2100",
     "publish_at": "2026-12-13T21:00",
     "rubric": "talk",
@@ -317,17 +301,17 @@
     "id": "2026-12-14-1830",
     "publish_at": "2026-12-14T18:30",
     "rubric": "promo",
-    "text": "Мы б далі табе панюхаць праз экран, але пакуль так не ўмеем✨\n\nТаму проста паглядзі. Кожны флакон мы збіраем самі ў Польшчы і адпраўляем па ўсёй Еўропе\n\nЯкі пах ты ўяўляеш па гэтым фота?",
+    "text": "Нас всего двое, а замахнулись на всю Европу)\n\nТак что сразу честно: наши духи теперь будут попадаться тут часто. Можно заблокировать, можно читать, но мимо уже вряд ли пройдёшь😅\n\nБелосток город небольшой, а нам очень хочется, чтобы про Nefes Noir узнали и в Варшаве, и в Берлине, и в Вильнюсе",
     "images": [
+      "photos/17-founders-egor-alena.jpg",
+      "photos/13-parcels-ready.jpg",
       "photos/00-set-box-red-envelope.jpg",
-      "photos/27-sample-bronze-tray-single.jpg",
-      "photos/23-samples-mirror.jpg",
-      "photos/25-samples-jar-dried-flowers.jpg",
-      "photos/19-yugen-7-berries.jpg",
-      "photos/18-yugen-7-two-bottles.jpg"
+      "photos/22-samples-bronze-tray.jpg",
+      "photos/28-hand-samples-bottles.jpg",
+      "photos/04-your-set-your-rules-pl.jpg"
     ],
-    "followup": "Хто хоча даведацца больш або падтрымаць наш праект: nefesnoir.netlify.app і instagram.com/nefes_noir\nАд 120 да 490 zł, да канца снежня па коду NOIR15 мінус 15%🤍",
-    "hook": "situation"
+    "followup": "Кому интересно узнать больше или поддержать нас: nefesnoir.netlify.app и instagram.com/nefes_noir\nЦены от 120 до 490 zł, а по промокоду NOIR15 до конца декабря ещё минус 15%)",
+    "hook": "contrast"
   },
   {
     "id": "2026-12-14-2100",
@@ -699,5 +683,21 @@
     "hook": "contrast",
     "text": "На улице минус, а ты всё ещё носишь свой летний цитрус?\n\nМы зимой тянемся к тёплому: дым, смолы, ваниль, кедр. Свежие ароматы на морозе будто исчезают, через час на шарфе уже почти ничего не слышно\n\nА у тебя ароматы меняются по сезонам или один на весь год?",
     "image": null
+  },
+  {
+    "id": "2026-12-22-1830",
+    "publish_at": "2026-12-22T18:30",
+    "rubric": "promo",
+    "text": "Мы б далі табе панюхаць праз экран, але пакуль так не ўмеем✨\n\nТаму проста паглядзі. Кожны флакон мы збіраем самі ў Польшчы і адпраўляем па ўсёй Еўропе\n\nЯкі пах ты ўяўляеш па гэтым фота?",
+    "images": [
+      "photos/00-set-box-red-envelope.jpg",
+      "photos/27-sample-bronze-tray-single.jpg",
+      "photos/23-samples-mirror.jpg",
+      "photos/25-samples-jar-dried-flowers.jpg",
+      "photos/19-yugen-7-berries.jpg",
+      "photos/18-yugen-7-two-bottles.jpg"
+    ],
+    "followup": "Хто хоча даведацца больш або падтрымаць наш праект: nefesnoir.netlify.app і instagram.com/nefes_noir\nАд 120 да 490 zł, да канца снежня па коду NOIR15 мінус 15%🤍",
+    "hook": "situation"
   }
 ]
