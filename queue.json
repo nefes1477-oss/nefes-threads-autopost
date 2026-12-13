@@ -303,18 +303,15 @@
     "id": "2026-12-14-1600",
     "publish_at": "2026-12-14T16:00",
     "rubric": "spotlight",
-    "variant": "long",
+    "variant": "short",
     "fragrance": 7,
-    "text": "Для тех, кто любит необычное🕯\n\nYugen No.7 Ōgon Yoru напоминает старый храм, где до сих пор горит свеча и иногда заходит помолиться монах. Ладан и жасмин сверху, тёплая амбра и кедр в середине, а на коже до вечера остаются ваниль и смолы\n\nНа офис в понедельник это странный выбор. А вот на вечер, когда хочется, чтобы тебя запомнили, самое то)\n\nДелаем его в Польше и отправляем по всей Европе🤍",
+    "text": "Старый храм, где до сих пор горит свеча и пахнет ладаном. Так звучит Yugen No.7 Ōgon Yoru: ладан и жасмин сверху, а под ними тёплая амбра, ваниль и смолы\n\nЭто аромат для вечера и для тех, кто любит необычное🕯",
     "images": [
       "photos/18-yugen-7-two-bottles.jpg",
-      "photos/19-yugen-7-berries.jpg",
-      "photos/25-samples-jar-dried-flowers.jpg",
-      "photos/22-samples-bronze-tray.jpg",
-      "photos/28-hand-samples-bottles.jpg",
-      "photos/23-samples-mirror.jpg"
+      "photos/19-yugen-7-berries.jpg"
     ],
-    "followup": "Yugen No.7 и остальные наши ароматы: nefesnoir.netlify.app и instagram.com/nefes_noir\nОт 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15🤍"
+    "followup": "Yugen No.7 и остальные наши ароматы: nefesnoir.netlify.app и instagram.com/nefes_noir\nОт 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15🤍",
+    "hook": "situation"
   },
   {
     "id": "2026-12-14-1830",
@@ -419,18 +416,14 @@
     "id": "2026-12-16-1600",
     "publish_at": "2026-12-16T16:00",
     "rubric": "spotlight",
-    "variant": "long",
+    "variant": "short",
     "fragrance": 21,
-    "text": "Для тех, кто любит запах чистоты🤍\n\nПомнишь, как ложишься в только что застеленную постель, а бельё ещё пахнет свежестью? Yugen No.21 Ichijiku Kaze как раз про это. Зелёные листья и инжир, немного иланг-иланга и белый мускус, который держится на коже как чистая простыня\n\nЛёгкий, никого не душит, подходит и в офис, и на свидание\n\nДелаем его в Польше и отправляем по всей Европе🤍",
+    "text": "Помнишь запах только что застеленной свежей постели? Yugen No.21 Ichijiku Kaze как раз про это: зелёные листья, инжир и мягкий белый мускус\n\nЛёгкий и спокойный, его приятно носить каждый день🤍",
     "images": [
-      "photos/24-yugen-21-collage-pl.jpg",
-      "photos/22-samples-bronze-tray.jpg",
-      "photos/25-samples-jar-dried-flowers.jpg",
-      "photos/27-sample-bronze-tray-single.jpg",
-      "photos/28-hand-samples-bottles.jpg",
-      "photos/23-samples-mirror.jpg"
+      "photos/24-yugen-21-collage-pl.jpg"
     ],
-    "followup": "Yugen No.21 и остальные наши ароматы: nefesnoir.netlify.app и instagram.com/nefes_noir\nОт 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15🤍"
+    "followup": "Yugen No.21 и остальные наши ароматы: nefesnoir.netlify.app и instagram.com/nefes_noir\nОт 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15🤍",
+    "hook": "situation"
   },
   {
     "id": "2026-12-16-1830",
