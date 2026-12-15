@@ -86,6 +86,10 @@ def publish(post, token):
     return res["id"]
 
 
+from datetime import timedelta
+MAX_LATE = timedelta(hours=float(os.environ.get("MAX_LATE_HOURS", "3")))
+
+
 def main():
     queue = load(QUEUE, [])
     done = load(DONE, {})
@@ -93,7 +97,8 @@ def main():
     errors = 0
     due = [p for p in queue if p["id"] not in done and p.get("image") != "PHOTO_NEEDED"
            and not p.get("hold")
-           and datetime.fromisoformat(p["publish_at"]).replace(tzinfo=TZ) <= now]
+           and datetime.fromisoformat(p["publish_at"]).replace(tzinfo=TZ) <= now
+           and now - datetime.fromisoformat(p["publish_at"]).replace(tzinfo=TZ) <= MAX_LATE]  # never dump stale posts at odd hours
     due.sort(key=lambda p: p["publish_at"])
     for p in queue:
         if len(p["text"]) > 500:
