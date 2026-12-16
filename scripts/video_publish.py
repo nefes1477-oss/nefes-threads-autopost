@@ -153,7 +153,34 @@ def comment_for(item_id):
     return 0
 
 
+METRICS = ["views", "reach", "likes", "comments", "saved", "shares",
+           "total_interactions", "ig_reels_avg_watch_time", "ig_reels_video_view_total_time"]
+
+
+def metrics():
+    """Print insights for every published Instagram Reel (one metric per call,
+    so an unsupported metric does not break the rest)."""
+    token = os.environ["IG_TOKEN"]; api, _ = ig_base()
+    for item_id, log in load(DONE, {}).items():
+        media = log.get("instagram_trial", {}).get("id")
+        if not media:
+            continue
+        out = {}
+        for m in METRICS:
+            try:
+                r = http("GET", f"{api}/{media}/insights", {"metric": m, "access_token": token})[0]
+                d = r.get("data") or [{}]
+                v = d[0].get("values") or [{}]
+                out[m] = v[0].get("value", d[0].get("total_value", {}).get("value"))
+            except RuntimeError as e:
+                out[m] = "n/a (" + str(e)[-80:] + ")"
+        print("METRICS", item_id, json.dumps(out, ensure_ascii=False))
+    return 0
+
+
 def main():
+    if os.environ.get("METRICS") == "1":
+        return metrics()
     if os.environ.get("CHECK") == "1":
         return check()
     if os.environ.get("COMMENT_FOR"):
