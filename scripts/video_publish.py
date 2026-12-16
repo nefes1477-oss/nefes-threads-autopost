@@ -166,6 +166,12 @@ def metrics():
         if not media:
             continue
         out = {}
+        try:
+            out.update(http("GET", f"{api}/{media}", {"fields": "like_count,comments_count",
+                                                      "access_token": token})[0])
+        except RuntimeError as e:
+            out["fields_error"] = str(e)[-300:]
+        first_err = None
         for m in METRICS:
             try:
                 r = http("GET", f"{api}/{media}/insights", {"metric": m, "access_token": token})[0]
@@ -173,7 +179,10 @@ def metrics():
                 v = d[0].get("values") or [{}]
                 out[m] = v[0].get("value", d[0].get("total_value", {}).get("value"))
             except RuntimeError as e:
-                out[m] = "n/a (" + str(e)[-80:] + ")"
+                out[m] = "n/a"
+                first_err = first_err or str(e)[-400:]
+        if first_err:
+            print("INSIGHTS ERROR", item_id, first_err)
         print("METRICS", item_id, json.dumps(out, ensure_ascii=False))
     return 0
 
