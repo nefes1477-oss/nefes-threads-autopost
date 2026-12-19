@@ -1,0 +1,39 @@
+name: Instagram comment funnel
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 min (GitHub may delay runs); does nothing while enabled is false
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = only show account and recent posts; run = process comments"
+        type: choice
+        options: [check, run]
+        default: check
+      dry_run:
+        description: "Dry run (do not send anything)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: ig-comments
+jobs:
+  funnel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Process comments
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MODE: ${{ inputs.mode || 'run' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python3 scripts/ig_comments.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "ig-bot"
+          git config user.email "ig-bot@users.noreply.github.com"
+          git add instagram/state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Instagram funnel state"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
