@@ -14,7 +14,7 @@ video/published.json so a failure on one platform is retried next run
 without reposting to the other.
 """
 import json, os, sys, tempfile, time, urllib.parse, urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +32,11 @@ def ig_base():
         return "https://graph.facebook.com/v23.0", IG_USER_ID
     return "https://graph.instagram.com/v23.0", "me"
 MAX_PER_RUN = 1
+# GitHub runs the schedule hours late sometimes. A late video must not go out at night,
+# and a very old one must not surface out of nowhere or block the queue.
+ON_TIME = timedelta(hours=1)
+AWAKE = range(8, 24)  # local hours when a late video may still go out
+MAX_LATE = timedelta(hours=float(os.environ.get("MAX_LATE_HOURS", "48")))
 
 
 def http(method, url, params=None, data=None, headers=None):
@@ -135,6 +140,17 @@ def ready(item):
             and item.get("caption") and item["caption"] != "CAPTION_NEEDED")
 
 
+def due(item, now):
+    at = datetime.fromisoformat(item["publish_at"]).replace(tzinfo=TZ)
+    late = now - at
+    if late < timedelta(0):
+        return False
+    if late > MAX_LATE:
+        print(f"TOO LATE {item['id']}: scheduled {item['publish_at']}, set a new publish_at to post it")
+        return False
+    return late <= ON_TIME or now.hour in AWAKE
+
+
 def check():
     api, uid = ig_base()
     r = http("GET", f"{api}/{uid}", {"fields": "username,media_count", "access_token": os.environ["IG_TOKEN"]})[0]
@@ -201,12 +217,11 @@ def main():
     for item in sorted(queue, key=lambda i: i["publish_at"]):
         if handled >= MAX_PER_RUN:
             break
-        if not ready(item) or datetime.fromisoformat(item["publish_at"]).replace(tzinfo=TZ) > now:
-            continue
-        log = done.setdefault(item["id"], {})
+        log = done.get(item["id"], {})
         todo = [p for p in item.get("platforms", []) if p not in log]
-        if not todo:
+        if not todo or not ready(item) or not due(item, now):
             continue
+        done[item["id"]] = log
         handled += 1
         for plat in todo:
             secret, fn = TARGETS[plat]

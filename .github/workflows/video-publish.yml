@@ -1,7 +1,7 @@
 name: Publish videos (Instagram trial Reels, YouTube Shorts)
 on:
   schedule:
-    - cron: "7 * * * *"   # hourly; a video goes out at the first run after publish_at
+    - cron: "7,37 * * * *"   # twice an hour because GitHub skips runs; see due() in the script for late videos
   workflow_dispatch:
     inputs:
       dry_run:
