@@ -56,5 +56,16 @@
     "publish_at": "2026-12-23T19:00",
     "hold": false,
     "source": "nefes-app"
+  },
+  {
+    "id": "noir-edit-1223-0426-1223-042649",
+    "video_url": "https://raw.githubusercontent.com/nefes1477-oss/nefes-threads-autopost/main/video/files/noir-edit-1223-0426-1223-042649.mp4",
+    "caption": "Czujesz ten zapach porannej mgły?\nNapisz SET w DM 🖤\n#perfumy #perfumyniszowe #Białystok",
+    "platforms": [
+      "instagram_trial"
+    ],
+    "publish_at": "2026-12-24T19:00",
+    "hold": false,
+    "source": "nefes-app"
   }
 ]
