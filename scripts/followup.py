@@ -14,6 +14,7 @@ DRY = os.environ.get("DRY_RUN") == "1"
 MAX_PER_RUN = 2
 VIRAL_VIEWS = int(os.environ.get("VIRAL_VIEWS", "2000"))  # talk/pain/useful post this popular gets a comment too
 VIRAL_MAX_AGE_H = 72
+SITE = "nefesnoir.netlify.app"
 VIRAL_TEXTS = [
     "Пользуясь случаем, хотели бы показать наши работы: сайт nefesnoir.netlify.app, инстаграм instagram.com/nefes_noir\nЦены от 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15🤍",
     "Раз уж вы тут, покажем, чем мы занимаемся: nefesnoir.netlify.app и instagram.com/nefes_noir\nЦены от 120 до 490 zł, до конца декабря минус 15% по промокоду NOIR15)",
@@ -24,6 +25,22 @@ VIRAL_TEXTS = [
 def delay_minutes(post_id):
     # 60..120 minutes, different for every post so it does not look like a timer
     return 60 + int(hashlib.sha1(post_id.encode()).hexdigest(), 16) % 61
+
+
+def existing_followup(media_id, text, token):
+    """Id of our own comment under the post with the same text or the site link, else None."""
+    params = {"fields": "id,text,is_reply_owned_by_me", "access_token": token}
+    while True:
+        page = call("GET", f"{media_id}/replies", params)
+        for r in page.get("data", []):
+            body = r.get("text") or ""
+            if r.get("is_reply_owned_by_me") and (SITE in body or body.strip() == text):
+                return r["id"]
+        paging = page.get("paging") or {}
+        after = (paging.get("cursors") or {}).get("after")
+        if not paging.get("next") or not after:
+            return None
+        params["after"] = after
 
 
 def main():
@@ -77,6 +94,12 @@ def main():
             continue
         try:
             media = done[p["id"]]["media_id"]
+            # followups.json can be stale (e.g. a failed push), so ask Threads itself before posting
+            already = existing_followup(media, text, token)
+            if already:
+                state[p["id"]] = {"reply_id": already, "at": now.isoformat()}
+                print(f"Skipped {p['id']}: follow-up is already there -> {already}")
+                continue
             cid = call("POST", "me/threads", {"access_token": token, "media_type": "TEXT",
                                               "text": text, "reply_to_id": media})["id"]
             wait_ready(cid, token)

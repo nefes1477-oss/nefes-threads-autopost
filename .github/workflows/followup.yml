@@ -22,6 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Latest state of the branch, not the commit this run was triggered on: a run that waited
+          # in the queue would otherwise miss the followups.json saved by the run before it.
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Post due follow-ups
