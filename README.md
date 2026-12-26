@@ -8,3 +8,7 @@
 - Настройка: `SETUP_RU.md`
 
 Токены хранятся только в Settings → Secrets (`THREADS_TOKEN`, `GH_PAT`), в файлах их нет.
+
+## Instagram: воронка по комментариям
+
+Ключевое слово в комментарии → ответ под комментарием + сообщение в директ. Настройки в `instagram/funnel.json`, инструкция в `instagram/SETUP_RU.md`. Секрет: `IG_TOKEN`. По умолчанию выключено (`enabled: false`, `live: false`).
