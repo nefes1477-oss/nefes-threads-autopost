@@ -1,0 +1,45 @@
+name: Check new comments
+# Free pre-check (no Claude credit): looks for comments without our answer and only then starts
+# the Claude auto-reply task. Runs after every "Follow-up comments" run, which cron-job.org wakes
+# every 30 minutes, because GitHub's own schedule skips runs. Approved by Egor 2026-12-28.
+on:
+  workflow_run:
+    workflows: ["Follow-up comments"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      mark:
+        description: "Called by the auto-reply task itself: mark comments as handed over"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run (start nothing, save nothing)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: threads-check-comments
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # latest state, see followup.yml
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Look for unanswered comments
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          CLAUDE_FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
+          FIRE_URL: https://api.anthropic.com/v1/claude_code/routines/trig_017defnTBfp3d8oPmUicBuJZ/fire
+          MARK: ${{ inputs.mark && '1' || '0' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python scripts/check_comments.py
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "threads-bot"
+          git config user.email "threads-bot@users.noreply.github.com"
+          git add comment_checks.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Log comment check" && for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1)
