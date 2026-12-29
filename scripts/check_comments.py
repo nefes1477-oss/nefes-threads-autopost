@@ -5,6 +5,7 @@ auto-reply task; otherwise Claude is not woken and no usage is spent.
 
 Env: THREADS_TOKEN; CLAUDE_FIRE_TOKEN (API token of the scheduled task, optional) and FIRE_URL;
 MARK=1: called by the scheduled task itself, so mark comments as handed over without starting it;
+TEST_FIRE=1: start the task with "0 new comments" to test the token (it stops at once);
 optional DAYS (default 3), DRY_RUN=1.
 State is kept in comment_checks.json (comment ids only, no texts or names). The repo is public,
 so the log has numbers only. Last line of the log is always "PENDING <n>".
@@ -69,6 +70,10 @@ def fire(count):
 
 
 def main():
+    if os.environ.get("TEST_FIRE") == "1":
+        fire(0)
+        print("Test: Claude auto-reply task started.")
+        return 0
     if not os.environ.get("THREADS_TOKEN"):
         print("THREADS_TOKEN is not set", file=sys.stderr)
         return 1

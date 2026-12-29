@@ -16,6 +16,10 @@ on:
         description: "Dry run (start nothing, save nothing)"
         type: boolean
         default: false
+      test_fire:
+        description: "Only test that GitHub can start the Claude task"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: threads-check-comments
@@ -35,6 +39,7 @@ jobs:
           FIRE_URL: https://api.anthropic.com/v1/claude_code/routines/trig_017defnTBfp3d8oPmUicBuJZ/fire
           MARK: ${{ inputs.mark && '1' || '0' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          TEST_FIRE: ${{ inputs.test_fire && '1' || '0' }}
         run: python scripts/check_comments.py
       - name: Save state
         if: always()
